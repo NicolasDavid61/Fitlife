@@ -1,0 +1,279 @@
+/* ==========================================
+   SISTEMA DE CORES (MODO CLARO/ESCURO)
+   ========================================== */
+:root {
+    --bg-principal: #121212;
+    --bg-secoes: #1e1e1e;
+    --texto-principal: #ffffff;
+    --texto-mutado: #b3b3b3;
+    --texto-card: #cdcdcd;
+    --borda: #2a2a2a;
+}
+
+[data-theme="light"] {
+    --bg-principal: #f8f9fa;
+    --bg-secoes: #ffffff;
+    --texto-principal: #212529;
+    --texto-mutado: #6c757d;
+    --texto-card: #495057;
+    --borda: #dee2e6;
+}
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+   ========================================== */
+html, body {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+section {
+    padding: 60px 20px;
+    scroll-margin-top: 90px;
+}
+
+/* ==========================================
+   NAVBAR & HERO
+   ========================================== */
+.custom-navbar {
+    background-color: var(--bg-secoes) !important;
+    border-bottom: 2px solid #E63946;
+    padding: 15px 0;
+    transition: background-color 0.4s ease;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(180deg, var(--bg-secoes) 0%, var(--bg-principal) 100%); 
+}
+
+.hero h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--texto-principal);
+}
+
+h2 {
+    color: #E63946;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: var(--texto-mutado);
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.btn-danger {
+    background-color: #E63946 !important;
+    border-color: #E63946 !important;
+    transition: 0.3s ease-in-out !important;
+}
+
+.btn-danger:hover {
+    background-color: #c1121f !important;
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   CARDS, FORMULÁRIOS & SELETORES
+   ========================================== */
+.fit-card {
+    background-color: var(--bg-secoes);
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+    border: 1px solid var(--borda);
+    height: 100%;
+}
+
+.fit-card h3 {
+    color: #E63946;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.fit-card p {
+    color: var(--texto-card);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.fit-card:hover {
+    transform: translateY(-8px);
+    border-color: #E63946; 
+    box-shadow: 0 12px 30px rgba(230, 57, 70, 0.25); 
+}
+
+.clickable-card {
+    cursor: pointer;
+}
+
+.form-control {
+    background-color: var(--bg-principal) !important;
+    color: var(--texto-principal) !important;
+    border: 1px solid var(--borda) !important;
+}
+
+.form-control::placeholder {
+    color: var(--texto-mutado) !important;
+    opacity: 0.7;
+}
+
+/* Estilização para inputs de rádio e checkbox Bootstrap */
+.form-check-input {
+    background-color: var(--bg-principal) !important;
+    border-color: var(--borda) !important;
+}
+
+.form-check-input:checked {
+    background-color: #E63946 !important;
+    border-color: #E63946 !important;
+}
+
+/* ==========================================
+   CARROSSEL E ELEMENTOS FLUTUANTES
+   ========================================== */
+.carousel-img {
+    height: 450px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .carousel-img {
+        height: 250px;
+    }
+}
+
+/* Barra Flutuante de Acessibilidade */
+.accessibility-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+}
+
+#theme-toggle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    background-color: #E63946;
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: #c1121f;
+}
+
+/* Botão Voltar ao Topo */
+#back-to-top {
+    position: fixed;
+    bottom: 80px; /* Posicionado acima do botão de tema */
+    right: 20px;
+    z-index: 2000;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+#back-to-top:hover {
+    transform: scale(1.1);
+    background-color: #c1121f !important;
+}
+
+/* ==========================================
+   MODAIS, ANIMAÇÕES E FOOTER
+   ========================================== */
+.custom-modal {
+    background-color: var(--bg-secoes) !important;
+    color: var(--texto-principal) !important;
+    border: 1px solid #E63946;
+    border-radius: 14px;
+}
+
+#texto-dica {
+    background: linear-gradient(to right, #E63946, #FF9F1C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block; 
+}
+
+/* Efeito de Rolagem Suave (Scroll Animation) */
+.scroll-animation {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.scroll-animation.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    background-color: var(--bg-secoes);
+    text-align: center;
+    padding: 25px;
+    color: var(--texto-mutado);
+    border-top: 1px solid var(--borda);
+}
+/* Correção de contraste para a tabela de IMC */
+.imc-faixa-texto {
+    color: var(--texto-card) !important;
+    font-weight: 500;
+}
+
+.nota-imc {
+    color: var(--texto-mutado) !important;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Classes de destaque disparadas pelo JavaScript */
+.bg-destaque-abaixo { 
+    background-color: rgba(0, 123, 255, 0.2) !important; 
+    border-left: 4px solid #007bff !important;
+    font-weight: bold;
+}
+.bg-destaque-normal { 
+    background-color: rgba(40, 167, 69, 0.2) !important; 
+    border-left: 4px solid #28a745 !important;
+    font-weight: bold;
+}
+.bg-destaque-sobrepeso { 
+    background-color: rgba(255, 193, 7, 0.2) !important; 
+    border-left: 4px solid #ffc107 !important;
+    font-weight: bold;
+}
+.bg-destaque-obesidade { 
+    background-color: rgba(220, 53, 69, 0.2) !important; 
+    border-left: 4px solid #dc3545 !important;
+    font-weight: bold;
+}

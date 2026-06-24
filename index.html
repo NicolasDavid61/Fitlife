@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Guia Fitness</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="accessibility-bar">
+        <button id="theme-toggle" class="btn btn-outline-light rounded-circle" onclick="alternarTema()" title="Alternar Modo Claro/Escuro">
+            🌓
+        </button>
+    </div>
+    
+    <button id="back-to-top" class="btn btn-danger rounded-circle d-none" onclick="voltarAoTopo()" title="Voltar ao Topo">
+        ▲
+    </button>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger fs-3" href="#inicio">FitLife</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#treinos">Treinos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#exercicios">Exercícios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nutricao">Nutrição</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">Quiz Treino</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#imc">IMC</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="inicio" class="hero text-center py-5">
+            <h2>Transforme seu Corpo</h2>
+            <p>Treinamento, nutrição e disciplina para alcançar seus objetivos.</p>
+
+            <button class="btn btn-danger btn-lg" onclick="mostrarDica()">
+                Dica do Dia
+            </button>
+
+            <p id="texto-dica" class="mt-4 fw-bold fs-4 d-none"></p>
+        </section>
+
+        <section class="container my-4 scroll-animation">
+            <div id="carrosselPortal" class="carousel slide carousel-fade shadow-lg rounded-3 overflow-hidden" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carrosselPortal" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carrosselPortal" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carrosselPortal" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="4000">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop" class="d-block w-100 carousel-img" alt="Treino de alta performance">
+                        <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded-3 p-3">
+                            <h5>Treino de Alta Performance</h5>
+                            <p>Descubra os protocolos que aceleram seus resultados com segurança.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1200" class="d-block w-100 carousel-img" alt="Alimentação Estratégica">
+                        <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded-3 p-3">
+                            <h5>Nutrição Estratégica</h5>
+                            <p>Aprenda a calcular seus macros e comer com foco em hipertrofia.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" class="d-block w-100 carousel-img" alt="Consistência e Disciplina">
+                        <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded-3 p-3">
+                            <h5>Consistência Diária</h5>
+                            <p>O descanso correto potencializa os ganhos gerados no treino.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carrosselPortal" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carrosselPortal" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="treinos" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">🏋️ Protocolos de Treino</h2>
+            <p class="text-center text-muted mb-4">Clique nos cards abaixo para ver os detalhes de cada divisão.</p>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card clickable-card" data-bs-toggle="modal" data-bs-target="#modalABC">
+                        <h3>ABC</h3>
+                        <p>A tradicional divisão de 3 dias. Clique para ver a ficha.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card clickable-card" data-bs-toggle="modal" data-bs-target="#modalABCD">
+                        <h3>ABCD</h3>
+                        <p>Maior volume por grupo muscular e mais descanso. Clique para ver.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card clickable-card" data-bs-toggle="modal" data-bs-target="#modalFullBody">
+                        <h3>Full Body</h3>
+                        <p>Estímulo para o corpo inteiro em uma única sessão. Clique para ver.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card clickable-card" data-bs-toggle="modal" data-bs-target="#modalUpperLower">
+                        <h3>Upper / Lower</h3>
+                        <p>Alternância inteligente entre membros superiores e inferiores. Clique para ver.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exercicios" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">💪 Exercícios Populares</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>💪 Supino Reto</h3>
+                        <p>Principal exercício para peitoral.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>🏋️ Agachamento Livre</h3>
+                        <p>Fortalece pernas e glúteos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>🔥 Levantamento Terra</h3>
+                        <p>Exercício completo para força.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="grupos-musculares" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">🦾 Exercícios por Grupo Muscular</h2>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card">
+                        <h3>Peitoral</h3>
+                        <p>Supino Reto<br>Supino Inclinado<br>Crucifixo</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card">
+                        <h3>Costas</h3>
+                        <p>Barra Fixa<br>Remada Curvada<br>Pulldown</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card">
+                        <h3>Pernas</h3>
+                        <p>Agachamento<br>Leg Press<br>Stiff</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="fit-card">
+                        <h3>Ombros</h3>
+                        <p>Desenvolvimento<br>Elevação Lateral<br>Arnold Press</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nutricao" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">🥩 Nutrição para Hipertrofia</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>Proteínas</h3>
+                        <p>Essenciais para crescimento muscular.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>Carboidratos</h3>
+                        <p>Fonte principal de energia.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="fit-card">
+                        <h3>Hidratação</h3>
+                        <p>Importante para recuperação e desempenho.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">🎯 Descubra seu Treino Ideal</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="fit-card p-4 text-start">
+                        <h4 class="mb-4 text-danger text-center fw-bold">Responda o Quiz e veja o protocolo recomendado</h4>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5">1. Quantos dias por semana você tem disponíveis para treinar?</label>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="quizQ1" id="q1a" value="3dias">
+                                <label class="form-check-label" for="q1a">Apenas 3 dias por semana</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="quizQ1" id="q1b" value="4dias">
+                                <label class="form-check-label" for="q1b">Exatamente 4 dias por semana</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="quizQ1" id="q1c" value="5dias">
+                                <label class="form-check-label" for="q1c">De 5 a 6 dias por semana</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5">2. Qual é a sua prioridade principal?</label>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="quizQ2" id="q2a" value="tempo">
+                                <label class="form-check-label" for="q2a">Otimizar o tempo e ganhar força global</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="quizQ2" id="q2b" value="hipertrofia">
+                                <label class="form-check-label" for="q2b">Focar ao máximo em hipertrofia por grupo muscular</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-danger w-100 fw-bold py-2 fs-5" onclick="calcularQuiz()">Calcular Meu Treino Ideal</button>
+
+                        <div id="resultado-quiz" class="mt-4 p-4 border border-danger rounded-3 text-center bg-black bg-opacity-10 d-none">
+                            <h5 class="text-danger fw-bold mb-2">🔥 Protocolo Recomendado:</h5>
+                            <p id="texto-resultado-quiz" class="fw-bold fs-4 mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="imc" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">📊 Calculadora de IMC</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="fit-card p-4">
+                        <h4 class="text-danger fw-bold mb-3">Calcule o seu IMC</h4>
+                        <input type="number" id="peso" class="form-control mb-3" placeholder="Peso (kg)">
+                        <input type="number" id="altura" class="form-control mb-3" placeholder="Altura (m)">
+                        <button class="btn btn-danger w-100 fw-bold" onclick="calcularIMC()">
+                            Calcular IMC
+                        </button>
+                        <div id="resultado-imc" class="mt-3 d-none text-center">
+                            <h4>Seu IMC: <span id="valor-imc"></span></h4>
+                            <p id="classificacao-imc" class="fw-bold fs-5 text-danger"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="fit-card p-4 text-start">
+                        <h4 class="text-danger fw-bold mb-3">Classificação do IMC</h4>
+                        
+                        <div class="mb-3">
+                            <p id="categoria-abaixo" class="mb-2 d-flex justify-content-between border-bottom border-secondary p-2 rounded">
+                                <span>🔵 <strong>Abaixo do peso:</strong></span> 
+                                <span class="imc-faixa-texto">Abaixo de 18,5</span>
+                            </p>
+                            <p id="categoria-normal" class="mb-2 d-flex justify-content-between border-bottom border-secondary p-2 rounded">
+                                <span>🟢 <strong>Peso normal:</strong></span> 
+                                <span class="imc-faixa-texto">Entre 18,5 e 24,9</span>
+                            </p>
+                            <p id="categoria-sobrepeso" class="mb-2 d-flex justify-content-between border-bottom border-secondary p-2 rounded">
+                                <span>🟡 <strong>Sobrepeso:</strong></span> 
+                                <span class="imc-faixa-texto">Entre 25 e 29,9</span>
+                            </p>
+                            <p id="categoria-obesidade" class="mb-2 d-flex justify-content-between p-2 rounded">
+                                <span>🔴 <strong>Obesidade:</strong></span> 
+                                <span class="imc-faixa-texto">Acima de 30</span>
+                            </p>
+                        </div>
+                        
+                        <hr class="border-secondary my-3">
+                        
+                        <p class="nota-imc mb-0">
+                            <strong>Nota sobre o parâmetro:</strong> O resultado é uma triagem rápida para identificar riscos de doenças como diabetes e problemas cardíacos. No entanto, é apenas um parâmetro geral, pois não diferencia gordura de massa muscular.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-4">❓ Perguntas Frequentes</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Quantas vezes devo treinar por semana?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            Entre 3 e 6 vezes por semana.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Quanto de proteína consumir?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            Entre 1,6 e 2,2g por kg corporal.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="container my-5 scroll-animation">
+            <h2 class="text-center mb-5">📞 Contato</h2>
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 text-start">
+                    <h4 class="text-danger fw-bold mb-3">Canais de Atendimento</h4>
+                    <p>Entre em contato conosco através das nossas redes sociais ou envie uma mensagem direta pelo formulário ao lado.</p>
+                    <p class="mt-4"><strong>📧 E-mail:</strong> fitlife.saude@gmail.com</p>
+                    <p><strong>📸 Instagram:</strong> @fitlife.br</p>
+                    <p><strong>💬 WhatsApp:</strong> (61) 99938-6853</p>
+                </div>
+                <div class="col-md-7 mb-4">
+                    <div class="fit-card p-4 text-start">
+                        <form id="formContato" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! (Simulação)'); this.reset();">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Nome Completo</label>
+                                <input type="text" class="form-control" placeholder="Seu nome aqui" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">E-mail de Contato</label>
+                                <input type="email" class="form-control" placeholder="seuemail@exemplo.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Sua Mensagem</label>
+                                <textarea class="form-control" rows="3" placeholder="Como podemos te ajudar?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-danger w-100 fw-bold">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section id="sobre" class="container my-5 text-center scroll-animation">
+        <h2>Sobre o FitLife</h2>
+        <p>
+            O FitLife é um portal fitness desenvolvido com HTML, CSS,
+            JavaScript e Bootstrap para fornecer informações sobre
+            treinamento, hipertrofia, nutrição e qualidade de vida.
+        </p>
+    </section>
+
+    <footer class="text-center py-4">
+        <p>© 2025 FitLife - Guia de Treinamento e Hipertrofia</p>
+    </footer>
+
+    <div class="modal fade" id="modalABC" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-danger fw-bold">📋 Ficha de Treino ABC</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <p><strong>Treino A (Empurrar):</strong> Peito, Ombros e Tríceps.</p>
+                    <p><strong>Treino B (Puxar):</strong> Costas, Bíceps e Antebraços.</p>
+                    <p><strong>Treino C (Membros Inferiores):</strong> Quadríceps, Isquiotibiais e Panturrilhas.</p>
+                    <small class="text-muted">Recomendado: 1 dia de descanso após o ciclo C.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalABCD" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-danger fw-bold">📋 Ficha de Treino ABCD</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <p><strong>Treino A:</strong> Peitoral e Ombros (Foco frontal).</p>
+                    <p><strong>Treino B:</strong> Dorsais e Trapézio.</p>
+                    <p><strong>Treino C:</strong> Coxas e Panturrilhas completas.</p>
+                    <p><strong>Treino D:</strong> Bíceps, Tríceps e Antebraço.</p>
+                    <small class="text-muted">Ideal para quem consegue treinar com altíssima intensidade.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFullBody" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-danger fw-bold">📋 Ficha de Treino Full Body</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <p>Baseia-se em realizar exercícios compostos multiarticulares 3 vezes por semana (ex: Segunda, Quarta e Sexta).</p>
+                    <ul>
+                        <li>Agachamento Livre (Pernas)</li>
+                        <li>Supino Reto (Empurrar)</li>
+                        <li>Remada Curvada (Puxar)</li>
+                        <li>Desenvolvimento (Ombros)</li>
+                    </ul>
+                    <small class="text-muted">Excelente para otimização de tempo e ganho de força geral.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalUpperLower" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-danger fw-bold">📋 Ficha de Treino Upper / Lower</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <p>Geralmente dividido em 4 dias na semana (Seg/Ter e Qui/Sex):</p>
+                    <p><strong>Dias Upper (Superiores):</strong> Peito, Costas, Ombros e Braços.</p>
+                    <p><strong>Dias Lower (Inferiores):</strong> Quadríceps, Posteriores, Glúteos e Abdômen.</p>
+                    <small class="text-muted">Ótima frequência de eficiência por grupo muscular (2x por semana).</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
